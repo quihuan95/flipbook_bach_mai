@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bệnh viện Bạch Mai – 100 năm xây dựng và phát triển</title>
+  <link rel="stylesheet" href="dflip/css/dflip.min.css">
+  <link rel="stylesheet" href="dflip/css/themify-icons.min.css">
+  <style>
+    html, body, #book { height: 100%; margin: 0; }
+    body { height: 100dvh; display: flex; flex-direction: column; }
+    main { flex: 1; min-height: 0; }
+    #book.is-opening .df-book-wrapper { transition: none; }
+  </style>
+</head>
+<body>
+  <main aria-label="Sách 100 năm Bệnh viện Bạch Mai">
+    <div class="_df_book is-opening" id="book"></div>
+    <noscript>Vui lòng bật JavaScript để đọc sách.</noscript>
+  </main>
+  <script src="dflip/js/libs/jquery.min.js"></script>
+  <script src="dflip/js/dflip.min.js"></script>
+  <script>
+    const is105 = new URLSearchParams(location.search).get("sach") === "105";
+    const cdnBase = "https://sgp1.digitaloceanspaces.com/hbg/websitehoinghi/flipbook_bach_mai/";
+    const bookFolder = cdnBase + (is105 ? "sach-105n/" : "sach-100n/");
+    if (is105) {
+      document.title = "Bệnh viện Bạch Mai – Sách 105 năm";
+      document.querySelector("main").setAttribute("aria-label", "Sách 105 năm Bệnh viện Bạch Mai");
+    }
+    var option_book = {
+      height: "100%",
+      // Spaces serves these images without the CORS header required by WebGL textures.
+      webgl: false,
+      onReady: function (reader) {
+        // The WebGL viewer centers its cover with a tween instead of CSS.
+        if (reader.centerTween) {
+          reader.centerTween.stop();
+          reader.target.position.x = reader.centerEnd;
+          reader.stage.cssScene.position.x = reader.centerEnd;
+          reader.stage.renderRequestPending = true;
+        }
+        requestAnimationFrame(function () {
+          requestAnimationFrame(function () {
+            document.getElementById("book").classList.remove("is-opening");
+          });
+        });
+      },
+      source: Array.from({ length: is105 ? 534 : 617 }, function (_, index) {
+        return bookFolder + String(index + 1).padStart(3, "0") + ".jpg";
+      })
+    };
+    if (window.matchMedia("(max-width: 700px), (pointer: coarse) and (max-height: 600px)").matches) {
+      Object.assign(option_book, {
+        pageMode: DFLIP.PAGE_MODE.SINGLE,
+        singlePageMode: DFLIP.SINGLE_PAGE_MODE.BOOKLET,
+        paddingLeft: 2,
+        paddingRight: 2,
+        paddingTop: 4,
+        paddingBottom: 4,
+        allControls: "altPrev,pageNumber,altNext,zoomIn,zoomOut,fullScreen"
+      });
+    }
+  </script>
+</body>
+</html>
